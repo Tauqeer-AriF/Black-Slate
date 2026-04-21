@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Black Slate â€” Pioneering British Reggae</title>
+<title>Black Slate — Pioneering British Reggae</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307080A'/><text x='50%' y='60%' dominant-baseline='central' text-anchor='middle' font-family='serif' font-weight='bold' font-size='65' fill='%23C8A96E'>BS</text></svg>"/>
 <style>
-/* â”€â”€ TOKENS â”€â”€ */
+/* ── TOKENS ── */
 :root{
   --black:#07080A;--ink:#0F1014;--gold:#C8A96E;--amber:#8B5E1A;
   --cream:#F0E8D8;--muted:#8A8378;--wa:#25D366;
@@ -15,14 +16,14 @@
   --pad:clamp(1.2rem,5vw,3.5rem);
 }
 
-/* â”€â”€ RESET â”€â”€ */
+/* ── RESET ── */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--black);color:var(--cream);font-family:'Syne',sans-serif;overflow-x:hidden;}
 a{text-decoration:none;color:inherit;}
 img{display:block;width:100%;}
 
-/* â”€â”€ CUSTOM CURSOR (desktop only) â”€â”€ */
+/* ── CUSTOM CURSOR (desktop only) ── */
 @media(hover:hover){
   body{cursor:none;}
   #cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
@@ -31,15 +32,15 @@ img{display:block;width:100%;}
 }
 @media(hover:none){#cursor-dot,#cursor-ring{display:none;}}
 
-/* â”€â”€ GRAIN â”€â”€ */
+/* ── GRAIN ── */
 #grain{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.032;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:256px;animation:grainAnim .5s steps(3) infinite;}
 @keyframes grainAnim{0%{background-position:0 0}33%{background-position:-50px -30px}66%{background-position:30px 50px}100%{background-position:0 0}}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    NAV
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:800;
   display:flex;align-items:center;justify-content:space-between;
@@ -74,7 +75,7 @@ nav::before{
 .nav-menu a:hover{color:var(--gold);}
 .nav-menu a:hover::after{width:100%;}
 
-/* â”€â”€ HAMBURGER BUTTON â”€â”€ */
+/* ── HAMBURGER BUTTON ── */
 .hamburger{
   display:none;
   position:relative;z-index:1002;
@@ -95,7 +96,7 @@ nav::before{
 .hamburger.open span:nth-child(2){opacity:0;width:0;}
 .hamburger.open span:nth-child(3){width:24px;transform:translateY(-7.5px) rotate(-45deg);}
 
-/* â”€â”€ MOBILE NAV DRAWER â”€â”€ */
+/* ── MOBILE NAV DRAWER ── */
 .mobile-nav{
   position:fixed;inset:0;z-index:900;
   background:rgba(7,8,10,.98);
@@ -137,9 +138,9 @@ nav::before{
 .mobile-nav.open a:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.29s;}
 .mobile-nav.open a:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.36s;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    HERO
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .hero{
   position:relative;min-height:100svh;
   display:flex;flex-direction:column;justify-content:center;
@@ -243,16 +244,16 @@ nav::before{
 .btn-solid:active{transform:translateY(0);box-shadow:none;}
 
 .hero-year{position:absolute;right:var(--pad);bottom:2rem;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;opacity:0;animation:fadeIn .8s 1.4s ease forwards;}
-.hero-scroll{position:absolute;left:var(--pad);bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeIn .8s 1.4s ease forwards;}
+.hero-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeIn .8s 1.4s ease forwards;}
 .scroll-bar{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2.2s ease-in-out infinite;}
 @keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:.4}50%{transform:scaleY(1.1);opacity:1}}
 @keyframes slideUp{to{transform:translateY(0)}}
 @keyframes revealUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{to{opacity:1}}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    SECTION BASE
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .section{padding:clamp(5rem,10vw,9rem) var(--pad);}
 .section-inner{max-width:1200px;margin:0 auto;}
 .label{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:block;}
@@ -265,18 +266,18 @@ h2.display{font-family:'Cormorant Garamond',serif;font-size:var(--fs-h2);font-we
 .reveal-delay-2{transition-delay:.2s;}
 .reveal-delay-3{transition-delay:.35s;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    STATS STRIP
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .stats-strip{border-top:1px solid rgba(200,169,110,.15);border-bottom:1px solid rgba(200,169,110,.15);display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);}
 .stat-block{padding:clamp(1.8rem,4vw,3rem) clamp(1rem,3vw,2.5rem);border-right:1px solid rgba(200,169,110,.12);text-align:center;}
 .stat-block:last-child{border-right:none;}
 .stat-num-big{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:300;color:var(--gold);line-height:1;}
 .stat-label{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.6rem;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    ABOUT
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(3rem,8vw,8rem);align-items:start;}
 .about-left{position:sticky;top:8rem;}
 .pull-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3vw,2.4rem);font-weight:300;font-style:italic;line-height:1.45;color:var(--cream);border-left:2px solid var(--gold);padding-left:2rem;margin:2rem 0;}
@@ -284,9 +285,9 @@ h2.display{font-family:'Cormorant Garamond',serif;font-size:var(--fs-h2);font-we
 .about-body p strong{color:var(--cream);font-weight:400;}
 .deco-num{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,11rem);font-weight:300;color:rgba(200,169,110,.07);line-height:1;margin-bottom:-2rem;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    FILM
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .film-section{position:relative;overflow:hidden;background:var(--ink);padding:clamp(5rem,10vw,9rem) var(--pad);}
 .film-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(6rem,20vw,18rem);font-weight:300;font-style:italic;color:rgba(200,169,110,.035);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-.03em;}
 .film-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:center;max-width:1200px;margin:0 auto;}
@@ -311,9 +312,9 @@ h2.display{font-family:'Cormorant Garamond',serif;font-size:var(--fs-h2);font-we
 .event-title{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream);margin-bottom:.5rem;}
 .event-details{font-size:.83rem;color:var(--muted);line-height:1.7;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    VIDEOS
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .videos-section{padding:clamp(5rem,10vw,9rem) 0;background:var(--black);}
 .videos-header{padding:0 var(--pad);margin-bottom:2.5rem;}
 .videos-scroll-wrap{overflow-x:auto;overflow-y:hidden;padding:0 var(--pad) 1.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;}
@@ -333,9 +334,9 @@ h2.display{font-family:'Cormorant Garamond',serif;font-size:var(--fs-h2);font-we
 .scroll-hint-row{padding:.8rem var(--pad) 0;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem;}
 .scroll-hint-row::after{content:'';flex:1;max-width:80px;height:1px;background:linear-gradient(90deg,var(--muted),transparent);}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    CONTACT
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .contact-section{padding:clamp(5rem,10vw,9rem) var(--pad);background:var(--ink);position:relative;overflow:hidden;}
 .contact-bg-text{position:absolute;bottom:-2rem;right:-1rem;font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,15vw,13rem);font-weight:300;font-style:italic;color:rgba(200,169,110,.03);pointer-events:none;user-select:none;line-height:1;}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem);align-items:center;max-width:1200px;margin:0 auto;position:relative;z-index:2;}
@@ -348,17 +349,17 @@ h2.display{font-family:'Cormorant Garamond',serif;font-size:var(--fs-h2);font-we
 .contact-card-label{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
 .contact-card-text{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--cream);line-height:1.5;}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    FOOTER
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem var(--pad);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
 .footer-logo{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:300;letter-spacing:.4em;text-transform:uppercase;color:rgba(240,232,216,.35);}
 .footer-logo span{color:var(--gold);}
 .footer-right{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,232,216,.22);}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    WHATSAPP WIDGET
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 .wa-widget{position:fixed;bottom:1.5rem;right:1.5rem;z-index:8000;display:flex;flex-direction:column;align-items:flex-end;gap:.9rem;}
 .wa-panel{width:min(320px,calc(100vw - 3rem));background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.08);transform:scale(.85) translateY(20px);transform-origin:bottom right;opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),opacity .3s ease;}
 .wa-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
@@ -393,9 +394,9 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
 .wa-notif-badge{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#e53e3e;color:#fff;font-size:.58rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--black);animation:badgePop .4s cubic-bezier(0.34,1.56,0.64,1) 3.5s both;}
 @keyframes badgePop{from{transform:scale(0)}to{transform:scale(1)}}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════
    RESPONSIVE BREAKPOINTS
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════ */
 
 /* Tablet */
 @media(max-width:900px){
@@ -452,16 +453,16 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
 <!-- Grain -->
 <div id="grain" aria-hidden="true"></div>
 
-<!-- â•â•â•â•â•â•â• MOBILE NAV DRAWER â•â•â•â•â•â•â• -->
+<!-- ═══════ MOBILE NAV DRAWER ═══════ -->
 <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Navigation menu">
   <a href="#about"   onclick="closeMenu()">About</a>
   <a href="#film"    onclick="closeMenu()">Film</a>
   <a href="#music"   onclick="closeMenu()">Music</a>
   <a href="#contact" onclick="closeMenu()">Contact</a>
-  <div class="mobile-nav-foot">Black Slate Â· Est. 1974</div>
+  <div class="mobile-nav-foot">Black Slate · Est. 1974</div>
 </div>
 
-<!-- â•â•â•â•â•â•â• NAV â•â•â•â•â•â•â• -->
+<!-- ═══════ NAV ═══════ -->
 <nav>
   <div class="nav-logo">Black <span>Slate</span></div>
   <ul class="nav-menu" role="list">
@@ -475,7 +476,7 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
   </button>
 </nav>
 
-<!-- â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â• -->
+<!-- ═══════ HERO ═══════ -->
 <section class="hero">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -511,15 +512,15 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
   <span class="hero-year">&copy; 2025</span>
 </section>
 
-<!-- â•â•â•â•â•â•â• STATS â•â•â•â•â•â•â• -->
+<!-- ═══════ STATS ═══════ -->
 <div class="stats-strip" role="list">
   <div class="stat-block reveal" role="listitem"><div class="stat-num-big">50+</div><div class="stat-label">Years of Music</div></div>
-  <div class="stat-block reveal reveal-delay-1" role="listitem"><div class="stat-num-big">âˆž</div><div class="stat-label">Lives Transformed</div></div>
+  <div class="stat-block reveal reveal-delay-1" role="listitem"><div class="stat-num-big">∞</div><div class="stat-label">Lives Transformed</div></div>
   <div class="stat-block reveal reveal-delay-2" role="listitem"><div class="stat-num-big">UK</div><div class="stat-label">Reggae Pioneers</div></div>
   <div class="stat-block reveal reveal-delay-3" role="listitem"><div class="stat-num-big">1</div><div class="stat-label">New Film</div></div>
 </div>
 
-<!-- â•â•â•â•â•â•â• ABOUT â•â•â•â•â•â•â• -->
+<!-- ═══════ ABOUT ═══════ -->
 <section class="section" id="about">
   <div class="section-inner">
     <div class="about-grid">
@@ -527,20 +528,20 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
         <span class="label">Our Story</span>
         <h2 class="display">Music<br/>That<br/>Changes<br/>Lives</h2>
         <div class="gold-rule"></div>
-        <blockquote class="pull-quote">"Not just music â€” a transformative experience that has the power to change lives."</blockquote>
+        <blockquote class="pull-quote">"Not just music — a transformative experience that has the power to change lives."</blockquote>
       </div>
       <div class="about-body">
         <div class="deco-num reveal">01</div>
-        <p class="reveal reveal-delay-1"><strong>Black Slate</strong> emerged from the vibrant reggae scene of 1970s Britain, carving a path entirely their own â€” fusing the deep rhythmic soul of Jamaica with the raw energy of their London roots.</p>
-        <p class="reveal reveal-delay-2">For over five decades, they have graced stages across the globe, connecting generations of fans through their vibrant sound and performances that transcend the ordinary. Every show is a communion â€” an exchange of energy that leaves no one unchanged.</p>
-        <p class="reveal reveal-delay-3">Their journey now embraces an exciting new chapter in filmmaking â€” expanding their artistic vision beyond the stage and onto the silver screen, capturing the very essence of reggae culture through powerful, resonant storytelling.</p>
+        <p class="reveal reveal-delay-1"><strong>Black Slate</strong> emerged from the vibrant reggae scene of 1970s Britain, carving a path entirely their own — fusing the deep rhythmic soul of Jamaica with the raw energy of their London roots.</p>
+        <p class="reveal reveal-delay-2">For over five decades, they have graced stages across the globe, connecting generations of fans through their vibrant sound and performances that transcend the ordinary. Every show is a communion — an exchange of energy that leaves no one unchanged.</p>
+        <p class="reveal reveal-delay-3">Their journey now embraces an exciting new chapter in filmmaking — expanding their artistic vision beyond the stage and onto the silver screen, capturing the very essence of reggae culture through powerful, resonant storytelling.</p>
         <a href="#contact" class="btn-solid reveal" style="margin-top:1rem;">Work With Us</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- â•â•â•â•â•â•â• FILM â•â•â•â•â•â•â• -->
+<!-- ═══════ FILM ═══════ -->
 <section class="film-section" id="film">
   <div class="film-bg-text" aria-hidden="true">Love</div>
   <div class="film-grid">
@@ -548,10 +549,10 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
       <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
       <div class="corner corner-bl"></div><div class="corner corner-br"></div>
       <div class="film-poster-inner">
-        <span class="film-icon">ðŸŽ¬</span>
+        <span class="film-icon">🎬</span>
         <div class="film-title-poster">For the<br/>Love</div>
         <div class="film-poster-rule"></div>
-        <div class="film-poster-sub">A Black Slate Film Â· 2025</div>
+        <div class="film-poster-sub">A Black Slate Film · 2025</div>
       </div>
     </div>
     <div class="film-right">
@@ -567,7 +568,7 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
         <div class="event-sep"></div>
         <div class="event-info">
           <div class="event-title">World Premiere</div>
-          <div class="event-details">Genesis Cinema, Whitechapel<br/>London Â· Doors open 6:00 PM</div>
+          <div class="event-details">Genesis Cinema, Whitechapel<br/>London · Doors open 6:00 PM</div>
         </div>
       </div>
       <a href="#contact" class="btn-solid reveal">Reserve Your Seat</a>
@@ -575,7 +576,7 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
   </div>
 </section>
 
-<!-- â•â•â•â•â•â•â• VIDEOS â•â•â•â•â•â•â• -->
+<!-- ═══════ VIDEOS ═══════ -->
 <section class="videos-section" id="music">
   <div class="videos-header">
     <span class="label reveal">Watch &amp; Listen</span>
@@ -584,17 +585,17 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
   <div class="scroll-hint-row">Drag to explore</div>
   <div class="videos-scroll-wrap" id="videoScroll">
     <div class="videos-track">
-      <a href="https://www.youtube.com/watch?v=1Vpu4llL9KU" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 1"><img src="https://i.ytimg.com/vi/1Vpu4llL9KU/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">01</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
-      <a href="https://www.youtube.com/watch?v=fEaThFhBfXY" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 2"><img src="https://i.ytimg.com/vi/fEaThFhBfXY/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">02</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
-      <a href="https://www.youtube.com/watch?v=QQut2Y7HHbs" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 3"><img src="https://i.ytimg.com/vi/QQut2Y7HHbs/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">03</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
-      <a href="https://www.youtube.com/watch?v=rAs9x1x74Ns" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 4"><img src="https://i.ytimg.com/vi/rAs9x1x74Ns/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">04</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
-      <a href="https://www.youtube.com/watch?v=pwAYrCg6njM" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 5"><img src="https://i.ytimg.com/vi/pwAYrCg6njM/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">05</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
-      <a href="https://www.youtube.com/watch?v=PNMyjuy9iyY" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 6"><img src="https://i.ytimg.com/vi/PNMyjuy9iyY/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">06</span><div class="vid-overlay"><div class="vid-play">â–¶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=1Vpu4llL9KU" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 1"><img src="https://i.ytimg.com/vi/1Vpu4llL9KU/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">01</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=fEaThFhBfXY" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 2"><img src="https://i.ytimg.com/vi/fEaThFhBfXY/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">02</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=QQut2Y7HHbs" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 3"><img src="https://i.ytimg.com/vi/QQut2Y7HHbs/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">03</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=rAs9x1x74Ns" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 4"><img src="https://i.ytimg.com/vi/rAs9x1x74Ns/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">04</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=pwAYrCg6njM" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 5"><img src="https://i.ytimg.com/vi/pwAYrCg6njM/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">05</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
+      <a href="https://www.youtube.com/watch?v=PNMyjuy9iyY" target="_blank" rel="noopener" class="vid-card" aria-label="Black Slate video 6"><img src="https://i.ytimg.com/vi/PNMyjuy9iyY/hqdefault.jpg" alt="Black Slate performance"/><span class="vid-num">06</span><div class="vid-overlay"><div class="vid-play">▶</div></div></a>
     </div>
   </div>
 </section>
 
-<!-- â•â•â•â•â•â•â• CONTACT â•â•â•â•â•â•â• -->
+<!-- ═══════ CONTACT ═══════ -->
 <section class="contact-section" id="contact">
   <div class="contact-bg-text" aria-hidden="true">Connect</div>
   <div class="contact-grid">
@@ -602,43 +603,43 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
       <span class="label reveal">Get in Touch</span>
       <h2 class="display reveal reveal-delay-1">Let's<br/>Connect</h2>
       <div class="gold-rule reveal reveal-delay-2"></div>
-      <p class="contact-body reveal reveal-delay-2">Booking enquiries, media requests, film screenings, or just want to talk reggae â€” we're here. Reach out and let's create something together.</p>
+      <p class="contact-body reveal reveal-delay-2">Booking enquiries, media requests, film screenings, or just want to talk reggae — we're here. Reach out and let's create something together.</p>
       <a href="mailto:email@blackslatereggae.com" class="email-link reveal reveal-delay-3">email@blackslatereggae.com</a>
     </div>
     <div class="contact-right">
       <div class="contact-card reveal"><div class="contact-card-label">Bookings</div><div class="contact-card-text">Live performances, worldwide tours &amp; private events</div></div>
       <div class="contact-card reveal reveal-delay-1"><div class="contact-card-label">Film &amp; Media</div><div class="contact-card-text">Press, interviews &amp; screening partnerships</div></div>
-      <div class="contact-card reveal reveal-delay-2"><div class="contact-card-label">WhatsApp</div><div class="contact-card-text">Click the chat widget â€” we respond within hours</div></div>
+      <div class="contact-card reveal reveal-delay-2"><div class="contact-card-label">WhatsApp</div><div class="contact-card-text">Click the chat widget — we respond within hours</div></div>
     </div>
   </div>
 </section>
 
-<!-- â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â• -->
+<!-- ═══════ FOOTER ═══════ -->
 <footer>
   <div class="footer-logo">Black <span>Slate</span></div>
-  <div class="footer-right">Â© 2025 Black Slate Â· All Rights Reserved</div>
+  <div class="footer-right">© 2025 Black Slate · All Rights Reserved</div>
 </footer>
 
-<!-- â•â•â•â•â•â•â• WHATSAPP WIDGET â•â•â•â•â•â•â• -->
+<!-- ═══════ WHATSAPP WIDGET ═══════ -->
 <div class="wa-widget">
   <div class="wa-panel" id="waPanel" role="dialog" aria-label="WhatsApp Chat">
     <div class="wa-header">
-      <div class="wa-avatar-circle" aria-hidden="true">ðŸŽµ</div>
+      <div class="wa-avatar-circle" aria-hidden="true">🎵</div>
       <div class="wa-header-info">
         <div class="wa-header-name">Black Slate</div>
-        <div class="wa-header-status">â— Online now</div>
+        <div class="wa-header-status">● Online now</div>
       </div>
-      <button class="wa-close" onclick="closeWA()" aria-label="Close chat">âœ•</button>
+      <button class="wa-close" onclick="closeWA()" aria-label="Close chat">✖</button>
     </div>
     <div class="wa-body" id="waBody">
       <div class="wa-bubble-msg" id="waMsgBubble" style="display:none">
-        <p>Hi there! ðŸ‘‹ We're Black Slate. Want to book us, ask about our new film, or just say hello? We'd love to hear from you!</p>
+        <p>Hi there! 👋 We're Black Slate. Want to book us, ask about our new film, or just say hello? We'd love to hear from you!</p>
         <div class="wa-time-stamp" id="waTimestamp"></div>
       </div>
       <div class="wa-typing" id="waTyping" style="display:none"><span></span><span></span><span></span></div>
     </div>
     <div class="wa-footer">
-      <input class="wa-input" type="text" placeholder="Type a messageâ€¦" id="waInput" readonly aria-label="Message input"/>
+      <input class="wa-input" type="text" placeholder="Type a message…" id="waInput" readonly aria-label="Message input"/>
       <button class="wa-send" onclick="openWhatsApp()" aria-label="Send message on WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
@@ -652,7 +653,7 @@ footer{background:#050507;border-top:1px solid rgba(200,169,110,.1);padding:2rem
 </div>
 
 <script>
-/* â”€â”€ Cursor (desktop only) â”€â”€ */
+/* ── Cursor (desktop only) ── */
 if(window.matchMedia('(hover:hover)').matches){
   const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
   let mx=0,my=0,rx=0,ry=0;
@@ -669,7 +670,7 @@ if(window.matchMedia('(hover:hover)').matches){
   });
 }
 
-/* â”€â”€ Hamburger menu â”€â”€ */
+/* ── Hamburger menu ── */
 const ham=document.getElementById('hamburger');
 const mNav=document.getElementById('mobileNav');
 let menuOpen=false;
@@ -695,13 +696,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu(
 // Close on backdrop tap
 mNav.addEventListener('click',e=>{if(e.target===mNav)closeMenu();});
 
-/* â”€â”€ Scroll reveals â”€â”€ */
+/* ── Scroll reveals ── */
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
   if(e.isIntersecting)e.target.classList.add('visible');
 }),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-/* â”€â”€ Drag scroll (videos) â”€â”€ */
+/* ── Drag scroll (videos) ── */
 const sc=document.getElementById('videoScroll');
 let isDown=false,startX,scrollLeft;
 sc.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-sc.offsetLeft;scrollLeft=sc.scrollLeft;});
@@ -709,7 +710,7 @@ document.addEventListener('mouseup',()=>isDown=false);
 sc.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();sc.scrollLeft=scrollLeft-(e.pageX-sc.offsetLeft-startX)*1.4;});
 // Touch drag (native handles it via overflow-x:auto + -webkit-overflow-scrolling)
 
-/* â”€â”€ WhatsApp widget â”€â”€ */
+/* ── WhatsApp widget ── */
 let waOpen=false,waAnimated=false;
 function showMsg(){
   if(waAnimated)return;waAnimated=true;
@@ -736,4 +737,3 @@ setTimeout(()=>{
 </script>
 </body>
 </html>
-
